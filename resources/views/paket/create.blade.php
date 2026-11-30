@@ -3,26 +3,25 @@
 @section('title', 'Tambah Paket Rental')
 
 @section('content')
+<div class="mb-6">
+  <h1 class="text-2xl font-bold">Tambah Paket Rental</h1>
+  <p class="text-sm text-slate-500">Isi data paket rental baru, lalu simpan.</p>
+</div>
 
-<div class="header-title">
-    <div>
-        <h1>Tambah Paket Rental</h1>
-        <p>Isi data paket rental baru</p>
-    </div>
-    <a href="{{ route('paket.index') }}" class="btn btn-secondary">
-        <i class="bi bi-arrow-left"></i> Kembali
+<form action="{{ route('paket.store') }}" method="POST"
+      class="max-w-3xl space-y-5 rounded-2xl bg-white p-6 shadow-sm">
+  @csrf
+  @include('paket._form')
+
+  <div class="flex justify-end gap-3">
+    <a href="{{ route('paket.index') }}"
+       class="rounded-xl border border-slate-200 px-5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50">
+      Kembali
     </a>
-</div>
-
-<div class="card">
-    <form action="{{ route('paket.store') }}" method="POST">
-        @csrf
-        @include('paket._form')
-
-        <button type="submit" class="btn btn-primary">
-            <i class="bi bi-save"></i> Simpan Paket
-        </button>
-    </form>
-</div>
-
+    <button type="submit"
+            class="rounded-xl bg-amber-400 px-6 py-2 font-medium text-white hover:bg-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-300">
+      Simpan paket
+    </button>
+  </div>
+</form>
 @endsection
